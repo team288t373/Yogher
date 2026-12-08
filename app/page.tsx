@@ -8,7 +8,6 @@ import MembershipIncludes from "@/components/sections/MembershipIncludes";
 import Coaches from "@/components/sections/Coaches";
 import VideoReelsSection from "@/components/sections/VideoReelsSection";
 import PlansSection from "@/components/sections/PlansSection";
-import JournalSection from "@/components/sections/JournalSection";
 import FAQSection from "@/components/sections/FAQSection";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/Footer";
@@ -51,20 +50,17 @@ export default function YogherPage() {
         {/* 11. Plans (Group & 1-on-1 toggle) */}
         <PlansSection />
 
-        {/* 12. From our journal */}
-        <JournalSection />
-
-        {/* 13. FAQ */}
+        {/* 12. FAQ */}
         <FAQSection />
 
-        {/* 14. Final CTA with background photo */}
+        {/* 13. Final CTA with background photo */}
         <FinalCTA />
       </main>
 
-      {/* 15. Footer */}
+      {/* 14. Footer */}
       <Footer brand="yogher" />
 
-      {/* 16. Sticky Mobile CTA */}
+      {/* 15. Sticky Mobile CTA */}
       <StickyMobileCTA brand="yogher" />
     </>
   );
