@@ -1,9 +1,21 @@
 import { NextResponse } from "next/server";
+import { saveLeadToBackend } from "@/lib/supabase";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, phone, goal, preferredTime, page, utm_source, utm_medium, utm_campaign, utm_content } = body;
+    const {
+      name,
+      phone,
+      goal,
+      preferredTime,
+      page,
+      formType,
+      utm_source,
+      utm_medium,
+      utm_campaign,
+      utm_content,
+    } = body;
 
     if (!name || !phone) {
       return NextResponse.json(
@@ -12,38 +24,48 @@ export async function POST(request: Request) {
       );
     }
 
-    const leadData = {
-      name,
-      phone,
+    const sourcePage = page === "glowher" ? "glowher" : "yogher";
+
+    const saved = await saveLeadToBackend({
+      source_page: sourcePage,
+      form_type: formType === "pdf_download" ? "pdf_download" : "hero_form",
+      name: String(name),
+      phone: String(phone),
       goal: goal || null,
-      preferredTime: preferredTime || null,
-      page: page || "yogher",
-      utm_source: utm_source || "",
-      utm_medium: utm_medium || "",
-      utm_campaign: utm_campaign || "",
-      utm_content: utm_content || "",
-      timestamp: new Date().toISOString(),
-    };
+      preferred_time: preferredTime || null,
+      utm_source: utm_source || null,
+      utm_medium: utm_medium || null,
+      utm_campaign: utm_campaign || null,
+      utm_content: utm_content || null,
+    });
 
     const webhookUrl = process.env.LEAD_WEBHOOK_URL;
-
     if (webhookUrl) {
       try {
         await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(leadData),
+          body: JSON.stringify({
+            name,
+            phone,
+            goal: goal || null,
+            preferredTime: preferredTime || null,
+            page: sourcePage,
+            utm_source: utm_source || "",
+            utm_medium: utm_medium || "",
+            utm_campaign: utm_campaign || "",
+            utm_content: utm_content || "",
+            timestamp: new Date().toISOString(),
+          }),
         });
       } catch (webhookErr) {
         console.error("Error forwarding lead to webhook:", webhookErr);
-        // Continue and return success so user experience is not blocked
       }
-    } else {
-      console.log("[DEV MODE] Lead received (no LEAD_WEBHOOK_URL set):", leadData);
     }
 
     return NextResponse.json({
       success: true,
+      savedToDatabase: saved,
       message: "Lead received successfully.",
     });
   } catch (err) {

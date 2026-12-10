@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/lib/content";
+import { saveLeadToBackend } from "@/lib/supabase";
 
 declare global {
   interface Window {
@@ -132,7 +133,22 @@ export default function LeadForm({ variant, id }: LeadFormProps) {
       ? `https://wa.me/918679244416?text=${encodeURIComponent(targetMessage)}`
       : `https://wa.me/917302970977?text=${encodeURIComponent(targetMessage)}`;
 
-    // 1. Send to client webhook if configured (background fire-and-forget)
+    // 1. Save lead to shared YogHer & GlowHer Supabase backend BEFORE WhatsApp redirect
+    await saveLeadToBackend({
+      source_page: pageType,
+      form_type: "hero_form",
+      name: trimmedName,
+      phone: fullPhone,
+      goal: isDiet ? selection : null,
+      preferred_time: !isDiet ? selection : null,
+      utm_source,
+      utm_medium,
+      utm_campaign,
+      utm_content,
+      page_url: typeof window !== "undefined" ? window.location.href : null,
+    });
+
+    // 2. Send to client webhook if configured (background fire-and-forget)
     const webhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL;
     if (webhookUrl) {
       try {
@@ -146,15 +162,6 @@ export default function LeadForm({ variant, id }: LeadFormProps) {
         console.warn("Client webhook notice:", e);
       }
     }
-
-    // 2. Send to local API route in background
-    try {
-      fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }).catch(() => {});
-    } catch {}
 
     // 3. Fire conversion events if trackers exist
     if (typeof window !== "undefined") {
