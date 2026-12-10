@@ -92,7 +92,17 @@ function getISTDateKey(isoString: string): string {
 function normalizeAdminId(input: string): string {
   const trimmed = input.trim().toLowerCase();
   if (!trimmed) return "";
-  return trimmed.includes("@") ? trimmed : `${trimmed}@yogher.in`;
+  const atIndex = trimmed.indexOf("@");
+  if (atIndex === -1) {
+    return `${trimmed}@yogher.in`;
+  }
+  const domainPart = trimmed.slice(atIndex + 1);
+  if (!domainPart) {
+    return `${trimmed}yogher.in`;
+  }
+  return domainPart.includes(".")
+    ? trimmed
+    : `${trimmed.slice(0, atIndex)}@yogher.in`;
 }
 
 function buildWhatsAppFollowUpUrl(lead: LeadRecord): string {
@@ -557,7 +567,7 @@ export default function AdminDashboard() {
                   type="text"
                   autoComplete="username"
                   required
-                  placeholder="admin or admin@yogher.in"
+                  placeholder="Yogheryoga@"
                   value={loginId}
                   onChange={(e) => setLoginId(e.target.value)}
                   disabled={loginLoading}
