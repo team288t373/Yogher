@@ -20,7 +20,7 @@ export default function Header({ brand }: HeaderProps) {
             {isYogher ? (
               <>
                 <Image
-                  src="/brand/yogher-logo.png"
+                  src="/brand/yogher-logo.webp"
                   alt="YogHer Logo"
                   width={44}
                   height={44}
@@ -35,7 +35,7 @@ export default function Header({ brand }: HeaderProps) {
             ) : (
               <>
                 <Image
-                  src="/brand/yogher-logo.png"
+                  src="/brand/yogher-logo.webp"
                   alt="YogHer Logo"
                   width={40}
                   height={40}

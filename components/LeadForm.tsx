@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/lib/content";
-import { saveLeadToBackend } from "@/lib/supabase";
 
 declare global {
   interface Window {
@@ -134,6 +133,7 @@ export default function LeadForm({ variant, id }: LeadFormProps) {
       : `https://wa.me/917302970977?text=${encodeURIComponent(targetMessage)}`;
 
     // 1. Save lead to shared YogHer & GlowHer Supabase backend BEFORE WhatsApp redirect
+    const { saveLeadToBackend } = await import("@/lib/supabase");
     await saveLeadToBackend({
       source_page: pageType,
       form_type: "hero_form",
@@ -177,15 +177,25 @@ export default function LeadForm({ variant, id }: LeadFormProps) {
       if (typeof window.fbq === "function") {
         window.fbq("track", "Lead", { content_name: pageType });
       }
+
+      let redirected = false;
+      const goToWhatsApp = () => {
+        if (redirected) return;
+        redirected = true;
+        window.location.href = targetWhatsappUrl;
+      };
+
       if (typeof window.gtag === "function") {
         window.gtag("event", "generate_lead", {
           event_category: "Lead",
           event_label: pageType,
+          event_callback: goToWhatsApp,
+          event_timeout: 600,
         });
+        setTimeout(goToWhatsApp, 700); // fallback if the callback never fires
+      } else {
+        goToWhatsApp();
       }
-
-      // Direct instant redirect to WhatsApp Business with pre-filled message
-      window.location.href = targetWhatsappUrl;
 
       // Reset submitting flag after a short timeout in case user navigates back
       setTimeout(() => {

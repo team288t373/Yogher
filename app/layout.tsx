@@ -86,7 +86,6 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/brand/yogher-logo.png" sizes="any" />
         {/* Google Tag Manager */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KLPCCBJZ" />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M6L27NP2" />
         <script
           dangerouslySetInnerHTML={{
@@ -101,12 +100,6 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col bg-softpink text-bordeaux">
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-KLPCCBJZ"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-M6L27NP2"
             height="0"

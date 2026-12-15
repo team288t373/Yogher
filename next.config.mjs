@@ -4,7 +4,10 @@ const nextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   images: {
-    unoptimized: true,
+    loader: 'custom',
+    loaderFile: './lib/cloudinaryLoader.ts',
+    deviceSizes: [640, 828, 1080],
+    imageSizes: [40, 64, 96, 160, 256, 384],
     remotePatterns: [
       {
         protocol: 'https',

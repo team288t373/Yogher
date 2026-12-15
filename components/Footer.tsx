@@ -15,7 +15,7 @@ export default function Footer({ brand = "yogher" }: FooterProps) {
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3.5">
               <Image
-                src="/brand/yogher-logo.png"
+                src="/brand/yogher-logo.webp"
                 alt="YogHer Logo"
                 width={56}
                 height={56}

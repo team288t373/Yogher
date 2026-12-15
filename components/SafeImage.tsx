@@ -59,6 +59,7 @@ export default function SafeImage({
         }
       }}
       {...props}
+      unoptimized={props.unoptimized ?? !isCloudinary}
     />
   );
 }

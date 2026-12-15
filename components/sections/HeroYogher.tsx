@@ -19,7 +19,7 @@ export default function HeroYogher() {
             alt="Woman practising yoga at home in front of laptop showing live class on Google Meet"
             fill
             priority
-            sizes="(max-width: 1023px) 100vw, 780px"
+            sizes="(max-width: 1023px) 100vw, 560px"
             className="object-cover object-center"
           />
           {/* Floating Chip on Mobile Banner */}
@@ -113,7 +113,7 @@ export default function HeroYogher() {
                   alt="Woman practising yoga at home in front of laptop showing live class on Google Meet"
                   fill
                   priority
-                  sizes="(min-width: 1024px) 560px, 1100px"
+                  sizes="(max-width: 1023px) 100vw, 560px"
                   className="object-cover object-center"
                 />
                 {/* Floating Chip top-right */}
