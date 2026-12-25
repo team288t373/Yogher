@@ -70,6 +70,7 @@ export interface PricingPlan {
   name: string;
   price: string;
   strikePrice?: string;
+  discountBadge?: string;
   popular?: boolean;
   duration?: string;
   monthlyNote?: string;
