@@ -9,6 +9,8 @@ interface VideoReelsSectionProps {
   mode?: "classes" | "feedback" | "all";
   id?: string;
   initialTab?: "classes" | "feedback";
+  heading?: string;
+  firstIds?: string[];
 }
 
 function extractYouTubeId(urlOrId?: string): string | null {
@@ -76,6 +78,8 @@ export default function VideoReelsSection({
   mode = "all",
   id,
   initialTab,
+  heading,
+  firstIds,
 }: VideoReelsSectionProps) {
   const { classReels = [], videoReels = [] } = yogherContent;
 
@@ -86,7 +90,7 @@ export default function VideoReelsSection({
   const [selectedReel, setSelectedReel] = useState<VideoReel | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const currentReels =
+  const rawReels =
     mode === "classes"
       ? classReels
       : mode === "feedback"
@@ -94,6 +98,16 @@ export default function VideoReelsSection({
       : activeTab === "classes"
       ? classReels
       : videoReels;
+
+  const currentReels =
+    firstIds && firstIds.length > 0
+      ? [
+          ...firstIds
+            .map((targetId) => rawReels.find((r) => r.id === targetId))
+            .filter((r): r is VideoReel => Boolean(r)),
+          ...rawReels.filter((r) => !firstIds.includes(r.id)),
+        ]
+      : rawReels;
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -145,13 +159,15 @@ export default function VideoReelsSection({
     ? "Live Google Meet Sessions"
     : "Real Client Feedback";
 
-  const headingText = isClassesOnly
-    ? "See what happens inside our live Google Meet batches."
-    : isFeedbackOnly
-    ? "Real feedback from women who practice with YogHer."
-    : activeTab === "classes"
-    ? "See what happens inside our live Google Meet batches."
-    : "Real feedback from women who practice with YogHer.";
+  const headingText =
+    heading ||
+    (isClassesOnly
+      ? "See what happens inside our live Google Meet batches."
+      : isFeedbackOnly
+      ? "Real feedback from women who practice with YogHer."
+      : activeTab === "classes"
+      ? "See what happens inside our live Google Meet batches."
+      : "Real feedback from women who practice with YogHer.");
 
   const descText = isClassesOnly
     ? "Real posture corrections, interactive live energy, and coach guidance in every session."

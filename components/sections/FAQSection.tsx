@@ -1,7 +1,19 @@
 import { yogherContent } from "@/lib/content";
+import type { FaqItem } from "@/lib/types";
 
-export default function FAQSection() {
-  const { faqs } = yogherContent;
+interface FAQSectionProps {
+  heading?: string;
+  faqs?: FaqItem[];
+  skipQuestions?: string[];
+}
+
+export default function FAQSection({ heading, faqs: extraFaqs, skipQuestions }: FAQSectionProps = {}) {
+  const { faqs: defaultFaqs } = yogherContent;
+  const remainingDefaultFaqs =
+    skipQuestions && skipQuestions.length > 0
+      ? defaultFaqs.filter((faq) => !skipQuestions.includes(faq.question))
+      : defaultFaqs;
+  const faqs = extraFaqs && extraFaqs.length > 0 ? [...extraFaqs, ...remainingDefaultFaqs] : remainingDefaultFaqs;
 
   return (
     <section id="faq" className="w-full py-16 sm:py-24 bg-white border-t border-cotton/40">
@@ -11,7 +23,7 @@ export default function FAQSection() {
             FAQ
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-            Questions women ask most.
+            {heading || "Questions women ask most."}
           </h2>
         </div>
 

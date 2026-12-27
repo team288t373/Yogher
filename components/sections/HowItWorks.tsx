@@ -8,7 +8,11 @@ const STEP_ICONS = [
   Video,
 ];
 
-export default function HowItWorks() {
+interface HowItWorksProps {
+  heading?: string;
+}
+
+export default function HowItWorks({ heading }: HowItWorksProps = {}) {
   const { howItWorks } = yogherContent;
 
   return (
@@ -19,7 +23,7 @@ export default function HowItWorks() {
             How it works
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-            On the mat by tomorrow morning.
+            {heading || "On the mat by tomorrow morning."}
           </h2>
         </div>
 

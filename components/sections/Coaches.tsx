@@ -4,8 +4,22 @@ import { useRef } from "react";
 import SafeImage from "../SafeImage";
 import { yogherContent } from "@/lib/content";
 
-export default function Coaches() {
+interface CoachesProps {
+  heading?: string;
+  firstNames?: string[];
+}
+
+export default function Coaches({ heading, firstNames }: CoachesProps = {}) {
   const { coaches } = yogherContent;
+  const orderedCoaches =
+    firstNames && firstNames.length > 0
+      ? [
+          ...firstNames
+            .map((name) => coaches.find((c) => c.name === name))
+            .filter((c): c is (typeof coaches)[number] => Boolean(c)),
+          ...coaches.filter((c) => !firstNames.includes(c.name)),
+        ]
+      : coaches;
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const scrollLeft = () => {
@@ -29,7 +43,7 @@ export default function Coaches() {
               Coaches
             </span>
             <h2 className="text-[28px] sm:text-[36px] md:text-[44px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-              Certified women coaches who understand a woman&apos;s body.
+              {heading || "Certified women coaches who understand a woman's body."}
             </h2>
           </div>
 
@@ -64,7 +78,7 @@ export default function Coaches() {
           style={{ touchAction: "pan-x pan-y" }}
           className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-proximity px-4 sm:px-0 scroll-px-4 no-scrollbar overscroll-x-contain overscroll-y-auto"
         >
-          {coaches.map((coach, idx) => (
+          {orderedCoaches.map((coach, idx) => (
             <div
               key={idx}
               className="group w-[85%] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start whitespace-normal bg-softpink/30 rounded-card-lg border border-cotton shadow-sm overflow-hidden flex flex-col hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"

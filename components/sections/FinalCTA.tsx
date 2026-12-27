@@ -2,7 +2,12 @@ import Link from "next/link";
 import SafeImage from "../SafeImage";
 import { siteConfig, IMAGES } from "@/lib/content";
 
-export default function FinalCTA() {
+interface FinalCTAProps {
+  heading?: string;
+  text?: string;
+}
+
+export default function FinalCTA({ heading, text }: FinalCTAProps = {}) {
   return (
     <section
       style={{ position: "relative", overflow: "hidden" }}
@@ -35,10 +40,10 @@ export default function FinalCTA() {
           Start Today
         </span>
         <h2 className="text-[32px] sm:text-[44px] md:text-[56px] font-extrabold tracking-tightest leading-[1.05] text-white mb-6">
-          Your future self will thank you.
+          {heading || "Your future self will thank you."}
         </h2>
         <p className="text-softpink text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed font-medium">
-          Start your daily practice and join 5,000+ women on the mat as early as tomorrow morning.
+          {text || "Start your daily practice and join 5,000+ women on the mat as early as tomorrow morning."}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

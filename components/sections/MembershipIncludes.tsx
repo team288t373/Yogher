@@ -10,7 +10,11 @@ const MEMBERSHIP_ICONS = [
   MessageSquare,
 ];
 
-export default function MembershipIncludes() {
+interface MembershipIncludesProps {
+  heading?: string;
+}
+
+export default function MembershipIncludes({ heading }: MembershipIncludesProps = {}) {
   const { membershipIncludes } = yogherContent;
 
   return (
@@ -51,7 +55,7 @@ export default function MembershipIncludes() {
                   Included with every plan
                 </span>
                 <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-                  Every membership includes:
+                  {heading || "Every membership includes:"}
                 </h2>
               </div>
 

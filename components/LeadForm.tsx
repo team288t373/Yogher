@@ -13,6 +13,7 @@ declare global {
 interface LeadFormProps {
   variant: "diet" | "batch";
   id?: string;
+  defaultGoal?: string;
 }
 
 const COUNTRY_CODES = [
@@ -40,7 +41,7 @@ const TIME_OPTIONS = [
   "Flexible timings",
 ];
 
-export default function LeadForm({ variant, id }: LeadFormProps) {
+export default function LeadForm({ variant, id, defaultGoal }: LeadFormProps) {
   const isDiet = variant === "diet";
   const pageType = isDiet ? "yogher" : "glowher";
 
@@ -48,7 +49,11 @@ export default function LeadForm({ variant, id }: LeadFormProps) {
   const [countryCode, setCountryCode] = useState("+91");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [selection, setSelection] = useState(
-    isDiet ? GOAL_OPTIONS[0] : TIME_OPTIONS[0]
+    isDiet
+      ? defaultGoal && GOAL_OPTIONS.includes(defaultGoal)
+        ? defaultGoal
+        : GOAL_OPTIONS[0]
+      : TIME_OPTIONS[0]
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);

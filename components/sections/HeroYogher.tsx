@@ -3,7 +3,13 @@ import LeadForm from "../LeadForm";
 import SafeImage from "../SafeImage";
 import { yogherContent, siteConfig, IMAGES } from "@/lib/content";
 
-export default function HeroYogher() {
+interface HeroYogherProps {
+  h1?: string;
+  sub?: string;
+  defaultGoal?: string;
+}
+
+export default function HeroYogher({ h1, sub, defaultGoal }: HeroYogherProps = {}) {
   const { hero } = yogherContent;
 
   return (
@@ -48,17 +54,17 @@ export default function HeroYogher() {
 
             {/* H1 */}
             <h1 className="text-[25px] sm:text-[32px] md:text-[40px] lg:text-[46px] font-extrabold tracking-tightest text-bordeaux leading-[1.14] mb-4">
-              {hero.h1}
+              {h1 || hero.h1}
             </h1>
 
             {/* Sub-headline */}
             <p className="text-base sm:text-lg lg:text-[18px] text-muted leading-relaxed max-w-xl mb-6">
-              {hero.sub}
+              {sub || hero.sub}
             </p>
 
             {/* Mobile Form: In mobile flow right after sub-headline (H1 -> sub -> form -> buttons) */}
             <div className="lg:hidden w-full mb-6">
-              <LeadForm variant="diet" id="diet" />
+              <LeadForm variant="diet" id="diet" defaultGoal={defaultGoal} />
             </div>
 
             {/* CTA Buttons (Desktop & Mobile) */}
@@ -125,7 +131,7 @@ export default function HeroYogher() {
 
               {/* Overlapping Lead Form Card anchored to bottom-left */}
               <div className="relative z-20 w-[105%] max-w-[420px] -ml-12 mb-3 shadow-2xl rounded-card-lg">
-                <LeadForm variant="diet" />
+                <LeadForm variant="diet" defaultGoal={defaultGoal} />
               </div>
             </div>
           </div>

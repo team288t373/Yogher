@@ -8,8 +8,19 @@ function getProgramWhatsAppUrl(title: string): string {
   return `https://wa.me/918679244416?text=${encodeURIComponent(message)}`;
 }
 
-export default function Programs() {
+interface ProgramsProps {
+  heading?: string;
+  programTitles?: string[];
+}
+
+export default function Programs({ heading, programTitles }: ProgramsProps = {}) {
   const { programs } = yogherContent;
+  const displayedPrograms =
+    programTitles && programTitles.length > 0
+      ? programTitles
+          .map((title) => programs.find((p) => p.title === title))
+          .filter((p): p is (typeof programs)[number] => Boolean(p))
+      : programs;
 
   return (
     <section id="programs" className="w-full py-16 sm:py-24 bg-white border-y border-cotton/40">
@@ -20,7 +31,7 @@ export default function Programs() {
             Programs
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight">
-            One program for every chapter of her life.
+            {heading || "One program for every chapter of her life."}
           </h2>
           <p className="text-muted text-sm sm:text-base mt-2">
             Click any program to connect directly on WhatsApp with our team.
@@ -29,7 +40,7 @@ export default function Programs() {
 
         {/* Mobile Compact Rows (< md) */}
         <div className="md:hidden flex flex-col gap-3.5">
-          {programs.map((program, idx) => (
+          {displayedPrograms.map((program, idx) => (
             <a
               key={idx}
               href={getProgramWhatsAppUrl(program.title)}
@@ -68,7 +79,7 @@ export default function Programs() {
 
         {/* Desktop Cards (>= md) */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {programs.map((program, idx) => (
+          {displayedPrograms.map((program, idx) => (
             <div
               key={idx}
               className="bg-softpink/30 rounded-card-lg border border-cotton shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col justify-between group"

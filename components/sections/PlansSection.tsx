@@ -1,6 +1,10 @@
 import PricingToggle from "../PricingToggle";
 
-export default function PlansSection() {
+interface PlansSectionProps {
+  heading?: string;
+}
+
+export default function PlansSection({ heading }: PlansSectionProps = {}) {
   return (
     <section id="plans" className="w-full py-16 sm:py-24 bg-white border-y border-cotton/40">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -9,7 +13,7 @@ export default function PlansSection() {
             Plans
           </span>
           <h2 className="text-[28px] sm:text-[36px] md:text-[48px] font-extrabold tracking-tightest text-bordeaux leading-tight mb-3">
-            Pick the plan that fits your goal.
+            {heading || "Pick the plan that fits your goal."}
           </h2>
           <p className="text-muted text-sm sm:text-base">
             All prices include GST. Pay securely by UPI, card, net banking or wallet.
